@@ -1,4 +1,4 @@
-# ELEC 4 - Python Activities (Set 1)
+## Set 1 - Python Programming Activities
 
 Name: your name
 Section: IV-BSIT B
