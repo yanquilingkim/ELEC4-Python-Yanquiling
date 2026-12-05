@@ -1,66 +1,118 @@
-## Set 1 - Python Programming Activities
+# ELEC 4 - Python Programming
 
-Name: your name
-Section: IV-BSIT B
+**Name:** Kimber Yanquiling
+**Section:** IV-BSIT B
+**Course:** ELEC 4 - Python Programming
+
+This repository contains my Python activities for Set 1 (P1 to P4) and Set 2 (P5 to P8).
+
+## Activities
+
+| Activity | Description | Folder |
+|----------|-------------|--------|
+| P1 | Student Grade Calculator: menu program that enters grades, computes the average, highest, lowest, and PASSED/FAILED status | [set1/p1](set1/p1/) |
+| P2 | Main Program: grade report using functions, the `datetime` module, and `student_utils.py` | [set1/p2](set1/p2/) |
+| P3 | Student Record Manager: add, remove, search, and display names using a list and a set | [set1/p3](set1/p3/) |
+| P4 | Safe Menu Program: division and file opening with exception handling | [set1/p4](set1/p4/) |
+| P5 | Student Information File System: saves student records in `students.txt` (add, display, search, update) | [set2/p5](set2/p5/) |
+| P6 | Recursion Toolkit: factorial, Fibonacci, sum of numbers, and recursive search | [set2/p6](set2/p6/) |
+| P7 | Student Management System with Classes: Student, Subject, and Section classes with a private grade | [set2/p7](set2/p7/) |
+| P8 | Inheritance and Polymorphism: Person parent class with Student and Teacher child classes | [set2/p8](set2/p8/) |
+
+## How to run
+
+Open a terminal in the root folder of this repository, then run the command for each activity.
+
+```
+python set1/p1/p1_grade_calculator.py
+python set1/p2/p2_main.py
+python set1/p3/p3_record_manager.py
+python set1/p4/p4_exceptions.py
+python set2/p6/p6_recursion.py
+python set2/p7/p7_classes.py
+python set2/p8/p8_inheritance.py
+```
+
+P5 reads and writes `students.txt` in the folder where it is run, so run it from inside its own folder:
+
+```
+cd set2/p5
+python p5_file_system.py
+```
+
+On Windows, `py` can be used instead of `python`.
+
+---
+
+# Set 1
 
 ## P1: Student Grade Calculator
-**File:** `p1_grade_calculator.py`
 
-A menu-driven program with three options: Enter Grades, View Results, and Exit. It keeps running until the user chooses Exit.
+**File:** `set1/p1/p1_grade_calculator.py`
 
-**How it works:**
-1. The user chooses 1 and enters how many grades there will be, then types each grade.
-2. Each grade is validated. If the input is not a number or is outside 0 to 100, the program shows an error message and asks again.
-3. The grades are saved in a list.
-4. The user chooses 2 to view the results. The program uses separate functions to compute the average, find the highest grade, find the lowest grade, and decide the status.
-5. The status is PASSED if the average is 75 or higher, otherwise FAILED.
+A menu-driven program with three options: Enter Grades, View Results, and Exit. Each grade is validated (a number from 0 to 100). The results show the average, highest, lowest, and a PASSED or FAILED status (passing average is 75).
 
-**Sample run:** grades 80, 90, 70, 85, 80 give an average of 81.00, highest 90.0, lowest 70.0, and status PASSED.
-
-![P1 sample run](p1_sample_run.png)
+![P1 sample run](set1/p1/screenshots/p1_sample_run.png)
 
 ## P2: Main Program
-**File:** `p2_main.py`
 
-A program that asks for grades and prints a grade report.
+**File:** `set1/p2/p2_main.py` (uses `set1/p2/student_utils.py`)
 
-**How it works:**
-1. The user enters how many grades there will be, then types each grade.
-2. The program has four functions: `calculate_average`, `get_highest_grade`, `get_lowest_grade`, and `get_status`. It calls all four on the entered grades.
-3. It uses the built-in `datetime` module (`import datetime`) to get the current date and time, and `from math import fsum` to add the grades.
-4. The report shows the average, highest, lowest, status, and the date and time it was generated.
+Asks for grades and prints a grade report. It uses the built-in `datetime` module for the date and time, and imports its helper functions from `student_utils.py`.
 
-**Sample run:** grades 85, 90, 80, 75, 87 give an average of 83.4, highest 90.0, lowest 75.0, and status PASSED.
-
-![P2 output](p2_output.png)
+![P2 output](set1/p2/screenshots/p2_output.png)
 
 ## P3: Student Record Manager
-**File:** `p3_record_manager.py`
 
-A menu-driven program that manages a collection of student names with five options: Add, Remove, Search, Display All, and Exit. Each operation is its own function.
+**File:** `set1/p3/p3_record_manager.py`
 
-**How it works:**
-1. Names are stored in a list, which keeps the original spelling and is used for displaying.
-2. A set of lowercase names is used to check for duplicates, so "Juan Cruz" and "juan cruz" are treated as the same name. A duplicate shows "Student already exists!" instead of being added.
-3. Remove deletes a name (not case-sensitive) from both the list and the set.
-4. Search works on a partial name, so typing "cruz" finds "Juan Cruz".
-5. Display shows the names in alphabetical order, numbered, with the total count.
+A menu-driven program with Add, Remove, Search, Display All, and Exit. A list keeps the names in order, and a set of lowercase names stops duplicates. Search works on partial names, and the display is alphabetical.
 
-**Sample run:** adding Ryu Yan, Cha Ong, and Mark Sy, then trying Ryu Yan again, shows the duplicate message. Display lists the three names alphabetically with a total of 3. After Ryu Yan is removed, the total is 2.
-
-![P3 sample run](p3_screenshot.png)
+![P3 sample run](set1/p3/screenshots/p3_screenshot.png)
 
 ## P4: Safe Menu Program
-**File:** `p4_exceptions.py`
 
-A menu-driven program that does not crash on bad input. It has Divide Numbers, Open File, and Exit.
+**File:** `set1/p4/p4_exceptions.py`
 
-**How it works:**
-1. **Divide Numbers** asks for two numbers inside a `try` block. A non-numeric input raises `ValueError` ("Invalid input!"), and dividing by zero raises `ZeroDivisionError` ("Cannot divide by zero!"). If there is no error, the `else` block prints the result.
-2. **Open File** asks for a file name and reads it. A missing file raises `FileNotFoundError` ("File not found!"), and a folder name raises `IsADirectoryError`. If there is no error, the `else` block prints the file contents.
-3. The `finally` block runs every time and prints a "finished" message.
-4. Any menu choice other than 1, 2, or 3 shows "Invalid menu choice. Try again." and the menu appears again.
+A menu-driven program that does not crash on bad input. It handles `ValueError`, `ZeroDivisionError`, `FileNotFoundError`, and `IsADirectoryError`, and uses `try`, `except`, `else`, and `finally`.
 
-**Sample run:** `a` shows the invalid input message, 9 divided by 0 shows the division by zero message, `asan.txt` shows the file not found message, and menu choice 9 shows the invalid menu message.
+![P4 errors](set1/p4/screenshots/p4_errors.png)
 
-![P4 errors](p4_errors.png)
+---
+
+# Set 2
+
+## P5: Student Information File System
+
+**File:** `set2/p5/p5_file_system.py`
+**Data file:** `set2/p5/students.txt`
+
+Keeps student records (ID, full name, course/section, general average) in a text file, one student per line. When the program starts it loads the existing records, and it continues with an empty list if the file does not exist. The menu can add, display all, search by ID, and update a student, and changes are saved to the file. Invalid input (such as letters in the average) is handled with `try` and `except`. All file operations use `with open(...)`.
+
+![P5 records after reopening](set2/p5/screenshots/P5_Records_After_Reopening.png)
+
+![P5 search and update](set2/p5/screenshots/P5_Records_Search_Update.png)
+
+## P6: Recursion Toolkit
+
+**File:** `set2/p6/p6_recursion.py`
+
+Four recursive functions with no loops inside them: `factorial(n)`, `fibonacci(n)` (also displays the first n terms), `sum_numbers(n)`, and `search(items, target)`. A comment above each function names its base case and its recursive call. The user chooses which function to run from a menu.
+
+![P6 recursion toolkit](set2/p6/screenshots/P6_Recursion_Toolkit.png)
+
+## P7: Student Management System with Classes
+
+**File:** `set2/p7/p7_classes.py`
+
+Models a simple school with three classes: `Student`, `Subject`, and `Section`. The Student class sets its attributes through `__init__`, has methods to display and update information, and keeps the grade in a private attribute (`__grade`) with a getter and a setter that rejects invalid values. A Section object holds several Student objects and Subject objects and can list them.
+
+![P7 output](set2/p7/screenshots/P7_Student_Management_System.png)
+
+## P8: Inheritance and Polymorphism
+
+**File:** `set2/p8/p8_inheritance.py`
+
+A parent class `Person` with the child classes `Student` and `Teacher`. Each child calls `super().__init__()`, adds its own attributes, and overrides `introduce()`. Objects of the different classes are placed in one list and `introduce()` is called on each to show polymorphism.
+
+![P8 output](set2/p8/screenshots/P8_Inheritance_and_Polymorphism.png)
